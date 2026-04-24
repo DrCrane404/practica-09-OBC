@@ -29,6 +29,7 @@ export class AuthService {
     createUserDto.password=hashPassword;
     return this.userRepository.save(createUserDto);
   }
+
   async login(loginUserDto:loginUserDto){
     const {email,password}= loginUserDto;
     //1Vderificar que si email exista
@@ -39,7 +40,7 @@ export class AuthService {
         "error": "Not Found",
         "message": ["El usuario no existe"]
       }
-      throw new ConflictException (error)
+      throw new NotFoundException (error)
     }
     //2.Comparar las contraseñas que sean iguales
     const getPassword = await bcrypt.compare(password,emailExist.password)
